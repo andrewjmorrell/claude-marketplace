@@ -1,0 +1,117 @@
+{
+  "name": "Claude Skills Marketplace",
+  "owner": {
+    "name": "Andrew Morrell",
+    "github": "andrewjmorrell"
+  },
+  "metadata": {
+    "description": "A curated collection of Claude Code skills, commands, and agents for automating development workflows and code quality reviews",
+    "version": "1.0.0",
+    "repository": "https://github.com/andrewjmorrell/claude-marketplace",
+    "license": "MIT"
+  },
+  "plugins": [
+    {
+      "id": "commit-work",
+      "name": "Commit Work",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Commit all uncommitted changes with an auto-generated commit message",
+      "entrypoint": {
+        "skill": "skills/commit_work/SKILL.md",
+        "command": "commands/commit-work.md"
+      }
+    },
+    {
+      "id": "commit-push",
+      "name": "Commit and Push",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Commit and push to remote in one step",
+      "entrypoint": {
+        "skill": "skills/commit_push/SKILL.md",
+        "command": "commands/commit-push.md"
+      }
+    },
+    {
+      "id": "pwd-branch",
+      "name": "PWD Branch",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Print current working directory and git branch",
+      "entrypoint": {
+        "skill": "skills/pwd_branch/SKILL.md",
+        "command": "commands/pwd-branch.md"
+      }
+    },
+    {
+      "id": "start-branch",
+      "name": "Start Branch",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Create a new branch and worktree from an up-to-date base",
+      "entrypoint": {
+        "skill": "skills/start_branch/SKILL.md",
+        "command": "commands/start-branch.md"
+      }
+    },
+    {
+      "id": "pr-summary",
+      "name": "PR Summary",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Generate a PR-ready summary of branch changes",
+      "entrypoint": {
+        "skill": "skills/pr_summary/SKILL.md",
+        "command": "commands/pr-summary.md"
+      }
+    },
+    {
+      "id": "start-ticket",
+      "name": "Start Ticket",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Start work on a Jira ticket with branch and worktree setup",
+      "entrypoint": {
+        "skill": "skills/start_ticket/SKILL.md",
+        "command": "commands/start-ticket.md"
+      }
+    },
+    {
+      "id": "process-ticket",
+      "name": "Process Ticket",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Full Jira ticket-to-PR automation workflow",
+      "entrypoint": {
+        "skill": "skills/process-ticket/SKILL.md",
+        "command": "commands/process-ticket.md"
+      }
+    },
+    {
+      "id": "code-check",
+      "name": "Code Check",
+      "type": "skill",
+      "version": "1.0.0",
+      "description": "Multi-agent code review with up to 12 specialized agents",
+      "entrypoint": {
+        "skill": "skills/code_check/SKILL.md",
+        "command": "commands/code-check.md"
+      },
+      "agents": [
+        "agents/code-reviewer.md",
+        "agents/code-simplifier.md",
+        "agents/test-analyzer.md",
+        "agents/comment-analyzer.md",
+        "agents/silent-failure-hunter.md",
+        "agents/type-design-analyzer.md",
+        "agents/documentation-reviewer.md",
+        "agents/android-reviewer.md",
+        "agents/ios-reviewer.md",
+        "agents/react-native-reviewer.md",
+        "agents/flutter-reviewer.md",
+        "agents/web-reviewer.md"
+      ]
+    }
+  ]
+}

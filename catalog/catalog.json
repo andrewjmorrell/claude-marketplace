@@ -1,0 +1,305 @@
+{
+  "version": "1.0.0",
+  "name": "Claude Skills Marketplace",
+  "description": "A curated collection of skills, commands, and agents for Claude Code",
+  "author": {
+    "name": "Andrew Morrell",
+    "github": "andrewjmorrell"
+  },
+  "categories": [
+    {
+      "id": "workflow",
+      "name": "Development Workflow",
+      "description": "Skills that automate common git and development lifecycle tasks",
+      "icon": "git-branch"
+    },
+    {
+      "id": "code-quality",
+      "name": "Code Quality",
+      "description": "Multi-agent code review and analysis tools",
+      "icon": "shield-check"
+    },
+    {
+      "id": "agents-general",
+      "name": "General Review Agents",
+      "description": "Specialized review agents that run on any project type",
+      "icon": "search"
+    },
+    {
+      "id": "agents-platform",
+      "name": "Platform Review Agents",
+      "description": "Platform-specific review agents auto-detected from file types",
+      "icon": "cpu"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "commit-work",
+      "name": "Commit Work",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Commit all uncommitted changes with an auto-generated commit message",
+      "command": "/commit_work",
+      "skill": "skills/commit_work/SKILL.md",
+      "commandFile": "commands/commit-work.md",
+      "tags": ["git", "commit", "workflow"],
+      "requires": {
+        "tools": ["git"],
+        "envVars": []
+      }
+    },
+    {
+      "id": "commit-push",
+      "name": "Commit and Push",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Commit all uncommitted changes and push to the remote",
+      "command": "/commit_push",
+      "skill": "skills/commit_push/SKILL.md",
+      "commandFile": "commands/commit-push.md",
+      "tags": ["git", "commit", "push", "workflow"],
+      "requires": {
+        "tools": ["git", "gh"],
+        "envVars": []
+      },
+      "dependencies": ["commit-work"]
+    },
+    {
+      "id": "pwd-branch",
+      "name": "PWD Branch",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Print the current working directory and git branch",
+      "command": "/pwd_branch",
+      "skill": "skills/pwd_branch/SKILL.md",
+      "commandFile": "commands/pwd-branch.md",
+      "tags": ["git", "navigation", "info"],
+      "requires": {
+        "tools": ["git", "gh"],
+        "envVars": []
+      }
+    },
+    {
+      "id": "start-branch",
+      "name": "Start Branch",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Create a new git branch and worktree from an up-to-date base branch",
+      "command": "/start_branch",
+      "skill": "skills/start_branch/SKILL.md",
+      "commandFile": "commands/start-branch.md",
+      "tags": ["git", "branch", "worktree", "workflow"],
+      "requires": {
+        "tools": ["git"],
+        "envVars": []
+      }
+    },
+    {
+      "id": "pr-summary",
+      "name": "PR Summary",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Generate a PR-ready summary of all work on the current branch",
+      "command": "/pr_summary",
+      "skill": "skills/pr_summary/SKILL.md",
+      "commandFile": "commands/pr-summary.md",
+      "tags": ["git", "pr", "summary", "workflow"],
+      "requires": {
+        "tools": ["git"],
+        "envVars": []
+      }
+    },
+    {
+      "id": "start-ticket",
+      "name": "Start Ticket",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Start work on a Jira ticket by fetching details, creating a branch, and setting up a worktree",
+      "command": "/start_ticket",
+      "skill": "skills/start_ticket/SKILL.md",
+      "commandFile": "commands/start-ticket.md",
+      "tags": ["jira", "git", "branch", "worktree", "ticket"],
+      "requires": {
+        "tools": ["git", "gh"],
+        "envVars": ["JIRA_CLOUD_ID"],
+        "mcpPlugins": ["atlassian"]
+      }
+    },
+    {
+      "id": "process-ticket",
+      "name": "Process Ticket",
+      "version": "1.0.0",
+      "category": "workflow",
+      "description": "Full Jira ticket lifecycle: find ai_ready tickets, branch, solve, commit, push, open PR, update Jira",
+      "command": "/process-ticket",
+      "skill": "skills/process-ticket/SKILL.md",
+      "commandFile": "commands/process-ticket.md",
+      "tags": ["jira", "git", "pr", "automation", "ticket"],
+      "requires": {
+        "tools": ["git", "gh"],
+        "envVars": ["JIRA_CLOUD_ID", "GITHUB_REPO_OWNER", "GITHUB_REPO_NAME"],
+        "mcpPlugins": ["atlassian", "github"]
+      }
+    },
+    {
+      "id": "code-check",
+      "name": "Code Check",
+      "version": "1.0.0",
+      "category": "code-quality",
+      "description": "Comprehensive multi-agent code review on branch changes with up to 12 specialized agents",
+      "command": "/code_check",
+      "skill": "skills/code_check/SKILL.md",
+      "commandFile": "commands/code-check.md",
+      "tags": ["review", "quality", "agents", "code-check"],
+      "requires": {
+        "tools": ["git"],
+        "envVars": []
+      },
+      "agents": {
+        "general": [
+          "code-reviewer",
+          "code-simplifier",
+          "test-analyzer",
+          "comment-analyzer",
+          "silent-failure-hunter",
+          "type-design-analyzer",
+          "documentation-reviewer"
+        ],
+        "platform": [
+          "android-reviewer",
+          "ios-reviewer",
+          "react-native-reviewer",
+          "flutter-reviewer",
+          "web-reviewer"
+        ]
+      }
+    },
+    {
+      "id": "code-reviewer",
+      "name": "Code Reviewer",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Reviews code for bugs, security vulnerabilities, and CLAUDE.md compliance",
+      "agentFile": "agents/code-reviewer.md",
+      "tags": ["review", "bugs", "security", "quality"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "code-simplifier",
+      "name": "Code Simplifier",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Identifies simplification opportunities while preserving functionality",
+      "agentFile": "agents/code-simplifier.md",
+      "tags": ["review", "clarity", "maintainability"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "test-analyzer",
+      "name": "Test Analyzer",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Evaluates test coverage quality and identifies critical gaps",
+      "agentFile": "agents/test-analyzer.md",
+      "tags": ["review", "testing", "coverage"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "comment-analyzer",
+      "name": "Comment Analyzer",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Ensures comments are accurate, complete, and valuable long-term",
+      "agentFile": "agents/comment-analyzer.md",
+      "tags": ["review", "comments", "documentation"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "silent-failure-hunter",
+      "name": "Silent Failure Hunter",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Audits error handling for hidden failures and swallowed exceptions",
+      "agentFile": "agents/silent-failure-hunter.md",
+      "tags": ["review", "errors", "reliability"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "type-design-analyzer",
+      "name": "Type Design Analyzer",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Analyzes type definitions for strong invariants and proper encapsulation",
+      "agentFile": "agents/type-design-analyzer.md",
+      "tags": ["review", "types", "design"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "documentation-reviewer",
+      "name": "Documentation Reviewer",
+      "version": "1.0.0",
+      "category": "agents-general",
+      "description": "Reviews documentation for accuracy, completeness, and staleness",
+      "agentFile": "agents/documentation-reviewer.md",
+      "tags": ["review", "documentation"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "android-reviewer",
+      "name": "Android Reviewer",
+      "version": "1.0.0",
+      "category": "agents-platform",
+      "description": "Reviews Kotlin and Jetpack Compose code for Android best practices",
+      "agentFile": "agents/android-reviewer.md",
+      "tags": ["review", "android", "kotlin", "compose"],
+      "detectedBy": [".kt", ".kts"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "ios-reviewer",
+      "name": "iOS Reviewer",
+      "version": "1.0.0",
+      "category": "agents-platform",
+      "description": "Reviews Swift and SwiftUI code for iOS best practices",
+      "agentFile": "agents/ios-reviewer.md",
+      "tags": ["review", "ios", "swift", "swiftui"],
+      "detectedBy": [".swift"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "react-native-reviewer",
+      "name": "React Native Reviewer",
+      "version": "1.0.0",
+      "category": "agents-platform",
+      "description": "Reviews JavaScript/TypeScript code for React Native best practices",
+      "agentFile": "agents/react-native-reviewer.md",
+      "tags": ["review", "react-native", "javascript", "typescript"],
+      "detectedBy": [".js", ".jsx", ".ts", ".tsx"],
+      "detectionCondition": "react-native in package.json dependencies",
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "flutter-reviewer",
+      "name": "Flutter Reviewer",
+      "version": "1.0.0",
+      "category": "agents-platform",
+      "description": "Reviews Dart and Flutter code for Flutter best practices",
+      "agentFile": "agents/flutter-reviewer.md",
+      "tags": ["review", "flutter", "dart"],
+      "detectedBy": [".dart"],
+      "usedBy": ["code-check"]
+    },
+    {
+      "id": "web-reviewer",
+      "name": "Web Reviewer",
+      "version": "1.0.0",
+      "category": "agents-platform",
+      "description": "Reviews web code for accessibility, performance, security, and framework patterns",
+      "agentFile": "agents/web-reviewer.md",
+      "tags": ["review", "web", "accessibility", "performance", "security"],
+      "detectedBy": [".js", ".jsx", ".ts", ".tsx", ".html", ".css", ".scss", ".vue", ".svelte"],
+      "detectionCondition": "Web project (not React Native)",
+      "usedBy": ["code-check"]
+    }
+  ]
+}
